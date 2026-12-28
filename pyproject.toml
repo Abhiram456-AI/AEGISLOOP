@@ -1,0 +1,7 @@
+[project]
+name = "aegisloop"
+version = "0.1.0"
+description = "Local-first AI security tooling"
+readme = "README.md"
+requires-python = ">=3.12.6"
+dependencies = []
