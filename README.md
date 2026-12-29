@@ -8,28 +8,6 @@ The central research objective is to ensure that security remediation is not con
 
 The project is being developed incrementally, beginning with a reproducible Python foundation.
 
-## Project Status
-
-**Current milestone:** Day 2 — Application Foundation
-
-Implemented:
-- Python project foundation and CLI.
-- Centralised application configuration.
-- Environment and execution-mode validation.
-- Configurable logging.
-- Integrated application startup.
-- Automated unit tests.
-
-Planned:
-- Security discovery and probing components.
-- Evidence-based risk assessment.
-- Controlled remediation workflows.
-- Independent remediation verification.
-- Agent orchestration and monitoring.
-- Post-quantum cryptography readiness assessment.
-
-These planned capabilities are not yet implemented.
-
 ## Requirements
 
 - Python 3.12.6 or newer.
@@ -216,6 +194,38 @@ The initial decision establishes:
 - Separation between AI integrations and deterministic security controls.
 
 Future AI integrations must not bypass the application's policy controls or independent verification mechanisms.
+
+
+## Core Data Contracts
+
+AEGISLOOP uses Pydantic models to define and validate its
+core security data structures.
+
+| Contract | Responsibility |
+|---|---|
+| Asset | Represents an asset within the authorised assessment scope. |
+| Evidence | Records observations with provenance and timestamps. |
+| Finding | Represents a potential security issue supported by evidence references. |
+| FindingContext | Validates relationships between assets, evidence and findings. |
+
+### Design Principles
+
+- Reject unexpected fields.
+- Validate required fields and enumerated values.
+- Require timezone-aware timestamps.
+- Validate SHA-256 digest formatting.
+- Prevent duplicate evidence references.
+- Keep evidence and findings immutable.
+- Distinguish observations from confirmed vulnerabilities.
+- Validate cross-record relationships before accepting a finding context.
+
+These contracts provide the data-validation foundation for
+future discovery, risk assessment and independent verification
+components.
+
+They do not yet implement vulnerability scanning, evidence
+authenticity verification, persistent storage or remediation.
+
 
 ## Development Philosophy
 
